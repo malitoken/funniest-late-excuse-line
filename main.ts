@@ -25,6 +25,21 @@ if (excuseLine.includes("\n") || excuseLine.includes("\r")) {
 if (excuseLine.trim() === "") {
   throw new Error("excuse line is whitespace-only; even the goose said more");
 }
+// Revised after the first local run (108/200): the deadpan wording is
+// final, so tighten the writer around it. The joke depends on the
+// apology opening the line and the granola-bar settlement closing it;
+// guard that shape, and reject invisible leading/trailing whitespace
+// or tabs/double spaces that would look like sloppy typing rather
+// than a straight-faced report of a goose-related transit incident.
+if (excuseLine !== excuseLine.trim()) {
+  throw new Error("excuse line must not start or end with whitespace");
+}
+if (excuseLine.includes("\t") || excuseLine.includes("  ")) {
+  throw new Error("excuse line must use single spaces, no tabs");
+}
+if (!excuseLine.startsWith("Sorry I'm late") || !excuseLine.endsWith(".")) {
+  throw new Error("excuse line must open with the apology and end cleanly");
+}
 
 const excuseOutDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(excuseOutDir, { recursive: true });
